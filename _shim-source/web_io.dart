@@ -224,14 +224,16 @@ class File extends FileSystemEntity {
 
   Future<File> copy(String to) async {
     final b = _files[path];
-    if (b == null) throw FileSystemException('Cannot copy file', path);
+    // Database files live in the browser sqlite store, not this virtual FS: no-op.
+    if (b == null) return File(to);
     _files[_norm(to)] = Uint8List.fromList(b);
     return File(to);
   }
 
   Future<File> rename(String to) async {
     final b = _files.remove(path);
-    if (b == null) throw FileSystemException('Cannot rename file', path);
+    // Database files live in the browser sqlite store, not this virtual FS: no-op.
+    if (b == null) return File(to);
     _files[_norm(to)] = b;
     return File(to);
   }

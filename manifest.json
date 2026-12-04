@@ -1,6 +1,6 @@
 {
-    "name": "azm",
-    "short_name": "azm",
+    "name": "gym_app",
+    "short_name": "gym_app",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

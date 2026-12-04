@@ -288,3 +288,12 @@ class WebImage {
           color: color,
           errorBuilder: errorBuilder);
 }
+
+/// WEB-SHIM: every page load starts from a clean browser sqlite store.
+Future<void> webResetDbs(String path) async {
+  for (final p in [path, '$path.recovery', '$path.recovery.tmp']) {
+    try {
+      await databaseFactory.deleteDatabase(p);
+    } catch (_) {}
+  }
+}

@@ -4,6 +4,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
+import 'package:sqflite_common/sqflite.dart' show databaseFactory;
 import 'package:flutter/widgets.dart' show Image, ImageProvider, MemoryImage, Widget, BoxFit, BuildContext, Key, Color;
 
 class FileSystemException implements Exception {
@@ -239,7 +240,14 @@ class File extends FileSystemEntity {
   }
 
   Future<FileSystemEntity> delete({bool recursive = false}) async {
+    final virtual = _files.containsKey(path);
     deleteSync();
+    if (!virtual) {
+      // Might be a database file in the browser sqlite store.
+      try {
+        await databaseFactory.deleteDatabase(path);
+      } catch (_) {}
+    }
     return this;
   }
 
